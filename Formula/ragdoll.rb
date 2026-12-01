@@ -4,8 +4,8 @@
 class Ragdoll < Formula
   desc "Search, read and draft IMAP mail from the terminal, for you and AI agents"
   homepage "https://erict16.github.io/ragdoll-mail/"
-  url "https://github.com/erict16/ragdoll-mail/archive/refs/tags/v0.12.1.tar.gz"
-  sha256 "61202d44cf24a6e30315a848ea918a34659c2103844f2d7511de1d640d969811"
+  url "https://github.com/erict16/ragdoll-mail/archive/refs/tags/v0.13.0.tar.gz"
+  sha256 "ea50ea808fd2b3e40c42b223e1125b610b625acbfc49797b8a892f2d94b0c3a6"
   license "MIT"
 
   livecheck do
@@ -17,7 +17,7 @@ class Ragdoll < Formula
 
   def install
     # one file and the standard library: nothing to build
-    libexec.install "ragdoll.py", "hmail.py"
+    libexec.install "ragdoll.py"
     (bin/"ragdoll").write <<~SH
       #!/bin/sh
       exec "#{formula_opt_bin("python@3.13")}/python3.13" -I "#{libexec}/ragdoll.py" "$@"
